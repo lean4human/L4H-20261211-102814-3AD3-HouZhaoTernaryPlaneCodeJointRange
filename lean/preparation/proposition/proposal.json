@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The field size, ambient dimension and order are fixed at $(q,n,s)=(3,2,1)$.",
+      "id": "ambient-parameters",
+      "lean_fragment": "abbrev HouZhaoTernaryPlane.Point := Fin 2 → ZMod 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{SumFree}_1(h)$ means that $\\sum_{t\\in\\mathbb F_3}h(a+tu)\\ne 0$ for every $a\\in V$ and $u\\in V\\setminus\\{0\\}$.",
+      "id": "line-sum",
+      "lean_fragment": "def HouZhaoTernaryPlane.SumFree (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) :\n    Prop :=\n  ∀ (a : HouZhaoTernaryPlane.Point) (u : Fin 1 → HouZhaoTernaryPlane.Point),\n    LinearIndependent (ZMod 3) u →\n      (∑ c : Fin 1 → ZMod 3, h (a + ∑ i, c i • u i)) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a first-order sum-free map $h=(h_1,h_2)\\colon V\\to V$, let $C_1(h)$ be the kernel over $\\mathbb F_3$ of the parity-check matrix with rows $1,x,y,h_1,h_2$ evaluated at every point $(x,y)\\in V$.",
+      "id": "original-code",
+      "lean_fragment": "abbrev HouZhaoTernaryPlane.Monomials := {e : Fin 2 → Fin 3 // ∑ i, (e i).val ≤ 1}\n\ndef HouZhaoTernaryPlane.parityMatrix\n    (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) :\n    Matrix (HouZhaoTernaryPlane.Monomials ⊕ Fin 2) HouZhaoTernaryPlane.Point (ZMod 3) :=\n  fun r x => match r with\n  | .inl e => ∏ i, x i ^ (e.val i).val\n  | .inr i => h x i\n\ndef HouZhaoTernaryPlane.parityCheck\n    (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) :\n    (HouZhaoTernaryPlane.Point → ZMod 3) →ₗ[ZMod 3]\n      ((HouZhaoTernaryPlane.Monomials ⊕ Fin 2) → ZMod 3) :=\n  (HouZhaoTernaryPlane.parityMatrix h).mulVecLin",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$k(h)=\\dim_{\\mathbb F_3}C_1(h)$",
+      "id": "kernel-dimension",
+      "lean_fragment": "noncomputable def HouZhaoTernaryPlane.codeDim\n    (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) : ℕ :=\n  Module.finrank (ZMod 3) (HouZhaoTernaryPlane.parityCheck h).ker",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $d(h)$ be the minimum Hamming weight of a nonzero word of $C_1(h)$, valued in $\\mathbb N\\cup\\{\\infty\\}$ with empty minimum $\\infty$.",
+      "id": "nonzero-minimum",
+      "lean_fragment": "noncomputable def HouZhaoTernaryPlane.minimumWeight\n    (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) : ℕ∞ :=\n  sInf {d | ∃ w : HouZhaoTernaryPlane.Point → ZMod 3,\n    w ≠ 0 ∧ HouZhaoTernaryPlane.parityCheck h w = 0 ∧ (hammingNorm w : ℕ∞) = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the joint range of $(k(h),d(h))$. The proposition to prove is that for every $k\\in\\mathbb N$ and $d\\in\\mathbb N\\cup\\{\\infty\\}$,\n$$\n\\bigl(\\exists\\, h\\colon V\\to V,\\ \\operatorname{SumFree}_1(h)\\land k(h)=k \\land d(h)=d\\bigr)\n\\ \\Longleftrightarrow\\\n(k,d)\\in\\{(4,4),(4,5),(5,4)\\}.\n$$",
+      "id": "exact-joint-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (d : ℕ∞),\n    (∃ h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point,\n      HouZhaoTernaryPlane.SumFree h ∧\n        HouZhaoTernaryPlane.codeDim h = k ∧ HouZhaoTernaryPlane.minimumWeight h = d) ↔\n      (k, d) = (4, 4) ∨ (k, d) = (4, 5) ∨ (k, d) = (5, 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All nine points, including the origin, index code coordinates. Every map satisfying the line-sum condition is allowed, including maps with an identically zero output coordinate.",
+      "id": "all-coordinates-and-maps",
+      "lean_fragment": "def HouZhaoTernaryPlane.SumFree (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) :\n    Prop :=\n  ∀ (a : HouZhaoTernaryPlane.Point) (u : Fin 1 → HouZhaoTernaryPlane.Point),\n    LinearIndependent (ZMod 3) u →\n      (∑ c : Fin 1 → ZMod 3, h (a + ∑ i, c i • u i)) ≠ 0\n\nabbrev HouZhaoTernaryPlane.Monomials := {e : Fin 2 → Fin 3 // ∑ i, (e i).val ≤ 1}\n\ndef HouZhaoTernaryPlane.parityMatrix\n    (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) :\n    Matrix (HouZhaoTernaryPlane.Monomials ⊕ Fin 2) HouZhaoTernaryPlane.Point (ZMod 3) :=\n  fun r x => match r with\n  | .inl e => ∏ i, x i ^ (e.val i).val\n  | .inr i => h x i\n\ndef HouZhaoTernaryPlane.parityCheck\n    (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) :\n    (HouZhaoTernaryPlane.Point → ZMod 3) →ₗ[ZMod 3]\n      ((HouZhaoTernaryPlane.Monomials ⊕ Fin 2) → ZMod 3) :=\n  (HouZhaoTernaryPlane.parityMatrix h).mulVecLin",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-6893e062dcc382fa7d670bab9f6ca89f00d085e9",
+  "reading": {
+    "en": {
+      "contribution": "The written result classifies all admissible ternary-plane maps in the original nine-coordinate parity code. Dimension four occurs with minimum weight four or five, and dimension five occurs with minimum weight four. The proof excludes every other pair and constructs a map attaining each listed pair.",
+      "credit": "Xiang-Dong Hou and Shujun Zhao introduced the code and posed the general range question. ElonSG registered the precise problem in Trureturing issue 43215. The Trureturing contributors established the joint classification in the fixed dossier and Lean theorem, with the result recorded under pull request 43252. The dossier credits Claude Carlet, Cunsheng Ding and Jin Yuan for the classical distance-five construction.",
+      "motivation": "Hou and Zhao asked in the first version how dimension and minimum weight vary among their sum-free codes. The Trureturing preregistration fixes the ternary plane and asks precisely which values occur together, including maps with a zero output coordinate.",
+      "statement": "Put $V=\\mathbb F_3^2$. For a first-order sum-free map $h=(h_1,h_2)\\colon V\\to V$, let $C_1(h)$ be the kernel over $\\mathbb F_3$ of the parity-check matrix with rows $1,x,y,h_1,h_2$ evaluated at every point $(x,y)\\in V$. Let $k(h)=\\dim_{\\mathbb F_3}C_1(h)$ and let $d(h)$ be the minimum Hamming weight of a nonzero word of $C_1(h)$, valued in $\\mathbb N\\cup\\{\\infty\\}$ with empty minimum $\\infty$.\n\nDetermine the joint range of $(k(h),d(h))$. The proposition to prove is that for every $k\\in\\mathbb N$ and $d\\in\\mathbb N\\cup\\{\\infty\\}$,\n$$\n\\bigl(\\exists\\, h\\colon V\\to V,\\ \\operatorname{SumFree}_1(h)\\land k(h)=k \\land d(h)=d\\bigr)\n\\ \\Longleftrightarrow\\\n(k,d)\\in\\{(4,4),(4,5),(5,4)\\}.\n$$",
+      "title": "Joint range of dimension and minimum weight for sum-free codes on the ternary plane"
+    },
+    "zh": {
+      "contribution": "书面结果分类原九坐标校验码在全部合格三元平面映射下的联合取值。维数为四时最小重量为四或五，维数为五时最小重量为四。证明排除其他搭配，并给出实现每种搭配的映射。",
+      "credit": "Xiang-Dong Hou 与 Shujun Zhao 定义原码并提出一般范围问题。ElonSG 在 Trureturing 第四三二一五号预注册中提出精确子问，Trureturing 贡献者在固定档案及 Lean 定理中建立联合分类，结果记载于第四三二五二号合并请求。档案将经典最小重量五的构造归功于 Claude Carlet、Cunsheng Ding 与 Jin Yuan。",
+      "motivation": "侯、赵在论文第一版询问和自由码的维数与最小重量如何随映射变化。Trureturing 的预注册固定三元平面，具体询问两种参数可同时取得哪些值，并涵盖输出坐标恒为零的映射。",
+      "statement": "令 $V=\\mathbb F_3^2$。设 $h=(h_1,h_2)\\colon V\\to V$ 是一阶和自由映射。令 $C_1(h)$ 为如下校验矩阵在 $\\mathbb F_3$ 上的核：五行分别为 $1,x,y,h_1,h_2$ 在所有点 $(x,y)\\in V$ 上的取值。令 $k(h)=\\dim_{\\mathbb F_3}C_1(h)$，令 $d(h)$ 为 $C_1(h)$ 的非零码字的最小汉明重量，值域为 $\\mathbb N\\cup\\{\\infty\\}$，空集的最小值约定为 $\\infty$。\n\n求 $(k(h),d(h))$ 的联合取值范围。待证命题为：对任意 $k\\in\\mathbb N$ 和 $d\\in\\mathbb N\\cup\\{\\infty\\}$，\n$$\n\\bigl(\\exists\\, h\\colon V\\to V,\\ \\operatorname{SumFree}_1(h)\\land k(h)=k \\land d(h)=d\\bigr)\n\\ \\Longleftrightarrow\\\n(k,d)\\in\\{(4,4),(4,5),(5,4)\\}.\n$$",
+      "title": "三元平面和自由码的维数与最小重量的联合取值范围"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-102814-3AD3-HouZhaoTernaryPlaneCodeJointRange",
+  "review_scope": {
+    "boundary_cases": "The origin indexes a column. Zero directions are excluded, zero map-coordinate rows are allowed, and the code always contains a nonzero word.",
+    "correspondence": {
+      "conclusion": "The same admissible map realizes a given dimension and weight exactly when the pair is one of the three listed pairs.",
+      "correspondence": "The seven excerpts match the corresponding Lean fragments, covering the ambient space, admissibility, code, dimension, weight and both directions of the joint statement.",
+      "definitions": "The original parity-check matrix specializes to the three monomial evaluation rows and two coordinate rows on the nine ternary points.",
+      "hypotheses": "The field, dimension and order are fixed. A self-map of the plane qualifies exactly when its vector sum on every affine line is nonzero.",
+      "reviewer": "site-review-uE60qHQgkqCL7YRjhxONdk5mGE6Ev1p_OMyDePnz9Q0",
+      "scope": "This is a written result of the Trureturing contributors for the fixed ternary plane. The original preregistration and fixed dossier establish its exact provenance. The paper supplies the general question and original definitions. Revision four preserves the identical frozen Lean target.",
+      "source_statement": "The original preregistration issue 43215 fixes the ternary plane and exact joint range. The fixed Trureturing dossier states the complete equivalence and gives the written proof. The first Hou–Zhao paper version poses the general parent question."
+    },
+    "dependencies": "The target imports Mathlib. The separately pinned solution invokes the Trureturing classification via definitional and parity-check bridges.",
+    "domains": "The domain and codomain are the full two-dimensional ternary space. The weight variable includes infinity. The dimension variable ranges over all natural numbers.",
+    "nonvacuity": "The fixed declaration names witness maps for all three ordered pairs and proves that every admissible map yields a listed pair.",
+    "preparer": "site-publication-6893e062dcc382fa7d670bab9f6ca89f00d085e9",
+    "reviewer": "site-review-uE60qHQgkqCL7YRjhxONdk5mGE6Ev1p_OMyDePnz9Q0",
+    "source_sha256": "81689a2e4fe2dd0904b3cc06d3ed55fc5bd3b346b1cd08ce9b173d5e07ce2587",
+    "target_digest": "5f5cd838fba244a734052730e0cf6b9b0f50be0d8240da0e737fd3c8fa8e7509"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Trureturing contributors"
+    ],
+    "locator": "The fixed Trureturing dossier on dimension and minimum weight on the ternary plane, Problem, Gap and Route. The exact instance was posed in preregistration issue 43215 and proved in pull request 43252.",
+    "path": "README.md",
+    "prior_credit": "Hou and Zhao posed the general parameter-range question in version one of Further Results on Sum-Freedom of Binary and q-ary Functions. ElonSG registered the precise ternary-plane problem for the Trureturing contributors and authored the merged classification. The fixed result establishes all three attainable pairs and excludes every other pair. Carlet, Ding and Yuan provide the classical distance-five construction credited by the dossier.",
+    "revision": "6893e062dcc382fa7d670bab9f6ca89f00d085e9",
+    "sha256": "81689a2e4fe2dd0904b3cc06d3ed55fc5bd3b346b1cd08ce9b173d5e07ce2587"
+  },
+  "source_digest": "81689a2e4fe2dd0904b3cc06d3ed55fc5bd3b346b1cd08ce9b173d5e07ce2587",
+  "sources": {
+    "README.md": {
+      "sha256": "81689a2e4fe2dd0904b3cc06d3ed55fc5bd3b346b1cd08ce9b173d5e07ce2587"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate instance houZhaoTernaryPlanePrime : Fact (Nat.Prime 3) := ⟨by decide⟩\n\nabbrev HouZhaoTernaryPlane.Point := Fin 2 → ZMod 3\n\ndef HouZhaoTernaryPlane.SumFree (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) :\n    Prop :=\n  ∀ (a : HouZhaoTernaryPlane.Point) (u : Fin 1 → HouZhaoTernaryPlane.Point),\n    LinearIndependent (ZMod 3) u →\n      (∑ c : Fin 1 → ZMod 3, h (a + ∑ i, c i • u i)) ≠ 0\n\nabbrev HouZhaoTernaryPlane.Monomials := {e : Fin 2 → Fin 3 // ∑ i, (e i).val ≤ 1}\n\ndef HouZhaoTernaryPlane.parityMatrix\n    (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) :\n    Matrix (HouZhaoTernaryPlane.Monomials ⊕ Fin 2) HouZhaoTernaryPlane.Point (ZMod 3) :=\n  fun r x => match r with\n  | .inl e => ∏ i, x i ^ (e.val i).val\n  | .inr i => h x i\n\ndef HouZhaoTernaryPlane.parityCheck\n    (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) :\n    (HouZhaoTernaryPlane.Point → ZMod 3) →ₗ[ZMod 3]\n      ((HouZhaoTernaryPlane.Monomials ⊕ Fin 2) → ZMod 3) :=\n  (HouZhaoTernaryPlane.parityMatrix h).mulVecLin\n\nnoncomputable def HouZhaoTernaryPlane.codeDim\n    (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) : ℕ :=\n  Module.finrank (ZMod 3) (HouZhaoTernaryPlane.parityCheck h).ker\n\nnoncomputable def HouZhaoTernaryPlane.minimumWeight\n    (h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point) : ℕ∞ :=\n  sInf {d | ∃ w : HouZhaoTernaryPlane.Point → ZMod 3,\n    w ≠ 0 ∧ HouZhaoTernaryPlane.parityCheck h w = 0 ∧ (hammingNorm w : ℕ∞) = d}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (d : ℕ∞),\n    (∃ h : HouZhaoTernaryPlane.Point → HouZhaoTernaryPlane.Point,\n      HouZhaoTernaryPlane.SumFree h ∧\n        HouZhaoTernaryPlane.codeDim h = k ∧ HouZhaoTernaryPlane.minimumWeight h = d) ↔\n      (k, d) = (4, 4) ∨ (k, d) = (4, 5) ∨ (k, d) = (5, 4)\n",
+    "state": "preparing",
+    "target_digest": "5f5cd838fba244a734052730e0cf6b9b0f50be0d8240da0e737fd3c8fa8e7509"
+  },
+  "target_id": "proposition"
+}

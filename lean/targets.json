@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-102814-3AD3-HouZhaoTernaryPlaneCodeJointRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Put $V=\\mathbb F_3^2$. For a first-order sum-free map $h=(h_1,h_2)\\colon V\\to V$, let $C_1(h)$ be the kernel over $\\mathbb F_3$ of the parity-check matrix with rows $1,x,y,h_1,h_2$ evaluated at every point $(x,y)\\in V$. Let $k(h)=\\dim_{\\mathbb F_3}C_1(h)$ and let $d(h)$ be the minimum Hamming weight of a nonzero word of $C_1(h)$, valued in $\\mathbb N\\cup\\{\\infty\\}$ with empty minimum $\\infty$.\n\nDetermine the joint range of $(k(h),d(h))$. The proposition to prove is that for every $k\\in\\mathbb N$ and $d\\in\\mathbb N\\cup\\{\\infty\\}$,\n$$\n\\bigl(\\exists\\, h\\colon V\\to V,\\ \\operatorname{SumFree}_1(h)\\land k(h)=k \\land d(h)=d\\bigr)\n\\ \\Longleftrightarrow\\\n(k,d)\\in\\{(4,4),(4,5),(5,4)\\}.\n$$",
+          "title": "Joint range of dimension and minimum weight for sum-free codes on the ternary plane",
+          "value": "The joint classification determines precisely which dimensions and minimum weights can occur together on the ternary plane and provides a map attaining each pair."
+        },
+        "zh": {
+          "statement": "令 $V=\\mathbb F_3^2$。设 $h=(h_1,h_2)\\colon V\\to V$ 是一阶和自由映射。令 $C_1(h)$ 为如下校验矩阵在 $\\mathbb F_3$ 上的核：五行分别为 $1,x,y,h_1,h_2$ 在所有点 $(x,y)\\in V$ 上的取值。令 $k(h)=\\dim_{\\mathbb F_3}C_1(h)$，令 $d(h)$ 为 $C_1(h)$ 的非零码字的最小汉明重量，值域为 $\\mathbb N\\cup\\{\\infty\\}$，空集的最小值约定为 $\\infty$。\n\n求 $(k(h),d(h))$ 的联合取值范围。待证命题为：对任意 $k\\in\\mathbb N$ 和 $d\\in\\mathbb N\\cup\\{\\infty\\}$，\n$$\n\\bigl(\\exists\\, h\\colon V\\to V,\\ \\operatorname{SumFree}_1(h)\\land k(h)=k \\land d(h)=d\\bigr)\n\\ \\Longleftrightarrow\\\n(k,d)\\in\\{(4,4),(4,5),(5,4)\\}.\n$$",
+          "title": "三元平面和自由码的维数与最小重量的联合取值范围",
+          "value": "联合分类精确确定了三元平面上的码维数与最小重量可以如何搭配，并给出实现每一组取值的映射。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiang-Dong Hou",
+          "Shujun Zhao"
+        ],
+        "locator": "Section Four, subsection Two, printed and PDF page fourteen. The second unnumbered question immediately after Theorem Four dot Six asks for the ranges of dimension and minimum weight. The code is defined on printed and PDF page thirteen in Equation Four dot Seven. The Trureturing dossier specifies this ternary-plane instance.",
+        "path": "README.md",
+        "prior_credit": "Hou and Zhao posed the general parameter-range question in version one and gave the lower bounds used as context. Trureturing contributors formulated and proved the exact joint range on the ternary plane. The dossier credits Claude Carlet, Cunsheng Ding and Jin Yuan for the classical distance-five witness.",
+        "revision": "ee649dcc5e20725529cfaae1a0f06e82417c5f54",
+        "sha256": "1a7cab9422c38b9ff039381d8e8072c8f36ac6310812e37e74b32cd95dae5c49"
+      },
+      "state": "preparing",
+      "target_digest": "5f5cd838fba244a734052730e0cf6b9b0f50be0d8240da0e737fd3c8fa8e7509"
+    }
+  }
 }

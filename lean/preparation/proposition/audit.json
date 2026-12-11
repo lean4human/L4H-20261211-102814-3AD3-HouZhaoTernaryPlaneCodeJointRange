@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The field has three elements, the ambient dimension is two and one is within the source order range.",
+      "clause": "ambient-parameters",
+      "conclusion": "The ambient space has nine points and the affine subspaces used throughout have dimension one.",
+      "definitions": "The field is represented by the integers modulo three, and points are functions from a two-element index type to that field.",
+      "dependencies": "The field and coordinate types are from Mathlib. The paper identifies the extension field with a coordinate space for the parity matrix.",
+      "hypotheses": "A local proof of primality supplies the field structure. The specialization requires no separate numerical or finite-field parameter.",
+      "nonvacuity": "This plane and its affine lines exist. The split square is one concrete admissible map in the pinned proof.",
+      "quantifiers": "The declared field size, dimension and order are constants in the frozen specialization. The final target only quantifies over a dimension and an extended natural weight.",
+      "scope_and_credit": "The original Trureturing preregistration issue 43215 and fixed dossier both fix these three parameters. Hou and Zhao pose the general range question on page fourteen of version one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero direction is excluded by independence, and repeated parameterizations of a line have the same sum.",
+      "clause": "line-sum",
+      "conclusion": "The affine line sum is required to be nonzero. This is the specialization of the paper definition in Equation One dot One.",
+      "definitions": "One independent direction means a nonzero vector. Its affine translates parameterize exactly the three points on the corresponding line.",
+      "dependencies": "The target uses linear independence and a finite sum from Mathlib. The pinned weight module uses the same quantified predicate.",
+      "hypotheses": "The map is an arbitrary self-map of the plane. The required nonvanishing concerns the vector sum on every affine line.",
+      "nonvacuity": "The pinned witnesses satisfy the line-sum condition. A map with a coordinate identically zero is allowed if the vector condition holds.",
+      "quantifiers": "Every base point and independent singleton family of directions is quantified. The inner sum traverses every coefficient of the three-element field.",
+      "scope_and_credit": "Equation One dot One in Hou and Zhao defines sum-freedom. The preregistration and dossier specialize it to every affine line on the ternary plane.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All nine columns occur, including the origin. A redundant row or zero function row is allowed and leaves the corresponding homogeneous check redundant.",
+      "clause": "original-code",
+      "conclusion": "The linear map obtained by matrix-vector multiplication has the original parity-check code as its kernel.",
+      "definitions": "The exponent vectors of total degree at most one give the constant row and the two coordinate rows. The other two rows evaluate the map coordinates.",
+      "dependencies": "Equation Four dot Seven supplies the matrix definition. The target uses the Mathlib linear map of matrix-vector multiplication.",
+      "hypotheses": "The parity equations have coefficients in the three-element field. No assumption of row independence or map injectivity is required.",
+      "nonvacuity": "Five rows constrain a nine-dimensional word space, so the parity-check kernel has dimension at least four.",
+      "quantifiers": "The same map supplies both function rows. The matrix columns range over every point of the plane.",
+      "scope_and_credit": "Hou and Zhao supply the parity-check definition in Equation Four dot Seven. The exact issue and fixed dossier use all five specialized parity rows and all nine columns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the map rows are dependent, the kernel dimension can increase. The dimension of the matrix row space is a different quantity.",
+      "clause": "kernel-dimension",
+      "conclusion": "The dimension equality in the final target requires that the same witness map realize the requested dimension and the requested weight.",
+      "definitions": "The Lean definition takes the finite rank of the kernel over the three-element field, which is the vector-space dimension of the code.",
+      "dependencies": "Mathlib finite rank provides the dimension. The fixed dimension module uses the identical specialized matrix and kernel definition.",
+      "hypotheses": "The underlying matrix is the same parity-check matrix as in the preceding clause. Its kernel is a finite-dimensional subspace of the word space.",
+      "nonvacuity": "The nine-dimensional domain and at most five independent checks give a nonzero kernel for every map.",
+      "quantifiers": "The dimension is determined separately for each given map. The proposed dimension in the joint classification ranges over the natural numbers.",
+      "scope_and_credit": "The paper supplies the code dimension concept. The exact preregistration asks for its joint range with minimum weight, and the dossier proves that classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty infimum is infinity by the frozen convention. Here the kernel always has positive dimension, so the infinity case gives no attainable pair.",
+      "clause": "nonzero-minimum",
+      "conclusion": "On a finite nonempty set of codeword weights the infimum is the minimum. The target uses this quantity for the same map as the dimension.",
+      "definitions": "A Hamming weight counts the nonzero coordinates of a word. These finite counts are embedded into the extended natural numbers before taking the infimum.",
+      "dependencies": "Mathlib supplies Hamming weight and the extended natural lattice. The pinned weight module specializes to the same parity map.",
+      "hypotheses": "The set comprehension includes precisely nonzero vectors whose parity-check image is zero.",
+      "nonvacuity": "Five linear checks on nine coordinates guarantee a nonzero kernel. The listed weights are witnessed in the cited theorem.",
+      "quantifiers": "The infimum ranges over the weights of all nonzero words in the kernel. The outer weight variable ranges over extended natural numbers.",
+      "scope_and_credit": "Theorem Four dot Six uses the minimum codeword weight. The fixed dossier gives the extended-natural convention and the original issue requests the least weight of nonzero words in the same kernel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An infinite weight cannot appear on the right hand side. Dimension five together with weight five is excluded even though each value occurs separately.",
+      "clause": "exact-joint-range",
+      "conclusion": "Forward implication excludes every pair outside the displayed set. Reverse implication supplies a map for each of the three pairs.",
+      "definitions": "Ordered pair membership in the displayed three-element set corresponds to Lean’s three pair equalities joined by disjunction.",
+      "dependencies": "The fixed ternary range declaration states both directions. The review bridge identifies the definition of each quantity and the sum-free predicate.",
+      "hypotheses": "Only maps satisfying the frozen first-order sum-free definition enter the existence assertion. The two numerical equalities use the same map.",
+      "nonvacuity": "The pinned theorem gives the split square for four and four, the extension-field square for four and five, and the norm map for five and four.",
+      "quantifiers": "For every natural dimension and extended natural weight, the left side asks for one map witnessing both values and satisfying the line-sum predicate.",
+      "scope_and_credit": "Issue 43215 expressly preregisters exhaustiveness and attainment for the three pairs. The fixed dossier Gap and Route give the exact equivalence and proof, with the Lean result recorded by the merged classification. Hou and Zhao are credited for the general parent question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin is a code coordinate. A zero map-coordinate row is permitted. The identically zero vector map fails the line-sum predicate.",
+      "clause": "all-coordinates-and-maps",
+      "conclusion": "The domain of the joint range includes maps with dependent or zero map-coordinate rows whenever the affine line condition holds.",
+      "definitions": "The point index type contains the origin. The parity definitions use both coordinates of the map even if one coordinate function is zero.",
+      "dependencies": "The domain follows the whole coordinate space used in Equation Four dot Seven and the affine sums in Equation One dot One.",
+      "hypotheses": "The target requires a nonzero vector sum on each line and imposes no rank, distinctness or nonzero-coordinate-function condition.",
+      "nonvacuity": "The norm map with one zero component realizes dimension five and minimum weight four in the pinned declaration.",
+      "quantifiers": "All plane points index the syndrome columns. All self-maps satisfying line-sum nonvanishing are in the domain of the classification.",
+      "scope_and_credit": "The original Trureturing issue specifies all nine coordinates and includes degenerate maps. The fixed dossier explains the norm-map witness with a zero output coordinate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e4c79e3ae6917f5c586591e2b82ebc092b5fa1b0fc734669fe87e5d85640104",
+  "repository": "lean4human/L4H-20261211-102814-3AD3-HouZhaoTernaryPlaneCodeJointRange",
+  "reviewer_operation": "site-review-uE60qHQgkqCL7YRjhxONdk5mGE6Ev1p_OMyDePnz9Q0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original issue 43215, its pre-Result problem statement and subsequent Result, the fixed dossier Problem, Gap and Route sections, and the fixed declaration establish the exact scope and credit. The seven anchored clauses cover the entire frozen classification, including the parameter triple, all affine lines, nine-coordinate original parity kernel, dimension, extended-natural minimum weight, all admissible maps and the biconditional for every pair. The corrected written-result authorship and recorded written-proof and prior-solution references match these sources. Hou and Zhao receive credit for the general range question and code definition.",
+  "source_digest": "81689a2e4fe2dd0904b3cc06d3ed55fc5bd3b346b1cd08ce9b173d5e07ce2587",
+  "target_id": "proposition"
+}

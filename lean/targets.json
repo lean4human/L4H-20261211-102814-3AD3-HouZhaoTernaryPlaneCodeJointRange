@@ -24,6 +24,30 @@
           "value": "联合分类精确确定了三元平面上的码维数与最小重量可以如何搭配，并给出实现每一组取值的映射。"
         }
       },
+      "review": {
+        "boundary_cases": "The origin indexes a column. Zero directions are excluded, zero map-coordinate rows are allowed, and the code always contains a nonzero word.",
+        "correspondence": {
+          "conclusion": "The same admissible map realizes a given dimension and weight exactly when the pair is one of the three listed pairs.",
+          "correspondence": "The seven excerpts match the corresponding Lean fragments, covering the ambient space, admissibility, code, dimension, weight and both directions of the joint statement.",
+          "definitions": "The original parity-check matrix specializes to the three monomial evaluation rows and two coordinate rows on the nine ternary points.",
+          "hypotheses": "The field, dimension and order are fixed. A self-map of the plane qualifies exactly when its vector sum on every affine line is nonzero.",
+          "reviewer": "site-review-uE60qHQgkqCL7YRjhxONdk5mGE6Ev1p_OMyDePnz9Q0",
+          "scope": "This is a written result of the Trureturing contributors for the fixed ternary plane. The original preregistration and fixed dossier establish its exact provenance. The paper supplies the general question and original definitions. Revision four preserves the identical frozen Lean target.",
+          "source_statement": "The original preregistration issue 43215 fixes the ternary plane and exact joint range. The fixed Trureturing dossier states the complete equivalence and gives the written proof. The first Hou–Zhao paper version poses the general parent question."
+        },
+        "dependencies": "The target imports Mathlib. The separately pinned solution invokes the Trureturing classification via definitional and parity-check bridges.",
+        "domains": "The domain and codomain are the full two-dimensional ternary space. The weight variable includes infinity. The dimension variable ranges over all natural numbers.",
+        "evidence": {
+          "audit_sha256": "dd03664fb1e5718b7827a25fadfad79c1eb0c19ba5475d40b6d20899881910a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e4c79e3ae6917f5c586591e2b82ebc092b5fa1b0fc734669fe87e5d85640104"
+        },
+        "nonvacuity": "The fixed declaration names witness maps for all three ordered pairs and proves that every admissible map yields a listed pair.",
+        "preparer": "site-publication-6893e062dcc382fa7d670bab9f6ca89f00d085e9",
+        "reviewer": "site-review-uE60qHQgkqCL7YRjhxONdk5mGE6Ev1p_OMyDePnz9Q0",
+        "source_sha256": "81689a2e4fe2dd0904b3cc06d3ed55fc5bd3b346b1cd08ce9b173d5e07ce2587",
+        "target_digest": "5f5cd838fba244a734052730e0cf6b9b0f50be0d8240da0e737fd3c8fa8e7509"
+      },
       "source": {
         "authors": [
           "Trureturing contributors"
@@ -34,7 +58,7 @@
         "revision": "6893e062dcc382fa7d670bab9f6ca89f00d085e9",
         "sha256": "81689a2e4fe2dd0904b3cc06d3ed55fc5bd3b346b1cd08ce9b173d5e07ce2587"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f5cd838fba244a734052730e0cf6b9b0f50be0d8240da0e737fd3c8fa8e7509"
     }
   }

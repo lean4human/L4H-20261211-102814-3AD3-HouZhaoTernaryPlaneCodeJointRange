@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "Put $V=\\mathbb F_3^2$. For a first-order sum-free map $h=(h_1,h_2)\\colon V\\to V$, let $C_1(h)$ be the kernel over $\\mathbb F_3$ of the parity-check matrix with rows $1,x,y,h_1,h_2$ evaluated at every point $(x,y)\\in V$. Let $k(h)=\\dim_{\\mathbb F_3}C_1(h)$ and let $d(h)$ be the minimum Hamming weight of a nonzero word of $C_1(h)$, valued in $\\mathbb N\\cup\\{\\infty\\}$ with empty minimum $\\infty$.\n\nDetermine the joint range of $(k(h),d(h))$. The proposition to prove is that for every $k\\in\\mathbb N$ and $d\\in\\mathbb N\\cup\\{\\infty\\}$,\n$$\n\\bigl(\\exists\\, h\\colon V\\to V,\\ \\operatorname{SumFree}_1(h)\\land k(h)=k \\land d(h)=d\\bigr)\n\\ \\Longleftrightarrow\\\n(k,d)\\in\\{(4,4),(4,5),(5,4)\\}.\n$$",
@@ -26,14 +26,13 @@
       },
       "source": {
         "authors": [
-          "Xiang-Dong Hou",
-          "Shujun Zhao"
+          "Trureturing contributors"
         ],
-        "locator": "Section Four, subsection Two, printed and PDF page fourteen. The second unnumbered question immediately after Theorem Four dot Six asks for the ranges of dimension and minimum weight. The code is defined on printed and PDF page thirteen in Equation Four dot Seven. The Trureturing dossier specifies this ternary-plane instance.",
+        "locator": "The fixed Trureturing dossier on dimension and minimum weight on the ternary plane, Problem, Gap and Route. The exact instance was posed in preregistration issue 43215 and proved in pull request 43252.",
         "path": "README.md",
-        "prior_credit": "Hou and Zhao posed the general parameter-range question in version one and gave the lower bounds used as context. Trureturing contributors formulated and proved the exact joint range on the ternary plane. The dossier credits Claude Carlet, Cunsheng Ding and Jin Yuan for the classical distance-five witness.",
-        "revision": "ee649dcc5e20725529cfaae1a0f06e82417c5f54",
-        "sha256": "1a7cab9422c38b9ff039381d8e8072c8f36ac6310812e37e74b32cd95dae5c49"
+        "prior_credit": "Hou and Zhao posed the general parameter-range question in version one of Further Results on Sum-Freedom of Binary and q-ary Functions. ElonSG registered the precise ternary-plane problem for the Trureturing contributors and authored the merged classification. The fixed result establishes all three attainable pairs and excludes every other pair. Carlet, Ding and Yuan provide the classical distance-five construction credited by the dossier.",
+        "revision": "6893e062dcc382fa7d670bab9f6ca89f00d085e9",
+        "sha256": "81689a2e4fe2dd0904b3cc06d3ed55fc5bd3b346b1cd08ce9b173d5e07ce2587"
       },
       "state": "preparing",
       "target_digest": "5f5cd838fba244a734052730e0cf6b9b0f50be0d8240da0e737fd3c8fa8e7509"
